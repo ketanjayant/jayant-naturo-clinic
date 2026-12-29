@@ -43,7 +43,7 @@ import {
   updateReviewStatusAdmin,
 } from '../lib/api'
 import { buildWhatsAppUrl, DEFAULT_CLINIC_SETTINGS } from '../lib/defaults'
-import { isSupabaseConfigured, supabase } from '../lib/supabase'
+import { isSupabaseConfigured, supabase, supabaseConfigError } from '../lib/supabase'
 import type {
   Appointment,
   AppointmentStatus,
@@ -392,13 +392,18 @@ export const AdminPage: React.FC = () => {
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   Supabase Setup Required
                 </p>
+                {supabaseConfigError && (
+                  <p className="text-xs font-medium bg-amber-100/80 border border-amber-300/70 rounded-lg px-2.5 py-2 mb-2.5">
+                    {supabaseConfigError}
+                  </p>
+                )}
                 <p className="text-xs leading-relaxed">
                   To enable secure administrator authentication and permanent database management:
                 </p>
                 <ol className="list-decimal ml-4 mt-2 space-y-1 text-xs">
                   <li>Run <code className="bg-amber-100 px-1 rounded">supabase/schema.sql</code> in your Supabase SQL Editor.</li>
                   <li>Create an admin user in Supabase Authentication → Users and insert its UUID into <code className="bg-amber-100 px-1 rounded">public.admin_users</code>.</li>
-                  <li>Add <code className="bg-amber-100 px-1 rounded">VITE_SUPABASE_URL</code> and <code className="bg-amber-100 px-1 rounded">VITE_SUPABASE_ANON_KEY</code> to your <code className="bg-amber-100 px-1 rounded">.env</code> file.</li>
+                  <li>Add <code className="bg-amber-100 px-1 rounded">VITE_SUPABASE_URL</code> (<code className="bg-amber-100 px-1 rounded">https://&lt;project-ref&gt;.supabase.co</code>) and <code className="bg-amber-100 px-1 rounded">VITE_SUPABASE_ANON_KEY</code> (publishable/anon key) to your <code className="bg-amber-100 px-1 rounded">.env</code> file.</li>
                 </ol>
               </div>
               <Link

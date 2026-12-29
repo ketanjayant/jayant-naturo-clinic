@@ -24,6 +24,7 @@ create table if not exists public.admin_users (
 
 alter table public.admin_users enable row level security;
 
+drop policy if exists "Admins can view admin_users" on public.admin_users;
 create policy "Admins can view admin_users"
   on public.admin_users
   for select
@@ -69,6 +70,7 @@ create index if not exists idx_appointments_preferred_date on public.appointment
 alter table public.appointments enable row level security;
 
 -- Public visitors may ONLY insert appointment requests securely (status forced Pending)
+drop policy if exists "Public can submit pending appointments" on public.appointments;
 create policy "Public can submit pending appointments"
   on public.appointments
   for insert
@@ -81,12 +83,14 @@ create policy "Public can submit pending appointments"
   );
 
 -- Only authorised admins can read, update, or delete appointments
+drop policy if exists "Admins can view all appointments" on public.appointments;
 create policy "Admins can view all appointments"
   on public.appointments
   for select
   to authenticated
   using (public.is_admin());
 
+drop policy if exists "Admins can update appointments" on public.appointments;
 create policy "Admins can update appointments"
   on public.appointments
   for update
@@ -94,6 +98,7 @@ create policy "Admins can update appointments"
   using (public.is_admin())
   with check (public.is_admin());
 
+drop policy if exists "Admins can delete appointments" on public.appointments;
 create policy "Admins can delete appointments"
   on public.appointments
   for delete
@@ -118,6 +123,7 @@ create index if not exists idx_reviews_created_at on public.reviews(created_at d
 alter table public.reviews enable row level security;
 
 -- Public visitors can ONLY view approved reviews
+drop policy if exists "Public can view approved reviews" on public.reviews;
 create policy "Public can view approved reviews"
   on public.reviews
   for select
@@ -125,6 +131,7 @@ create policy "Public can view approved reviews"
   using (approval_status = 'approved' or public.is_admin());
 
 -- Public visitors can submit new reviews (forced to 'pending' for admin moderation)
+drop policy if exists "Public can submit pending reviews" on public.reviews;
 create policy "Public can submit pending reviews"
   on public.reviews
   for insert
@@ -137,6 +144,7 @@ create policy "Public can submit pending reviews"
   );
 
 -- Only authorised admins can update or delete reviews
+drop policy if exists "Admins can update reviews" on public.reviews;
 create policy "Admins can update reviews"
   on public.reviews
   for update
@@ -144,6 +152,7 @@ create policy "Admins can update reviews"
   using (public.is_admin())
   with check (public.is_admin());
 
+drop policy if exists "Admins can delete reviews" on public.reviews;
 create policy "Admins can delete reviews"
   on public.reviews
   for delete
@@ -170,18 +179,21 @@ create index if not exists idx_services_active_order on public.services(is_activ
 alter table public.services enable row level security;
 
 -- Public can only view active services; admins can view all services
+drop policy if exists "Public can view active services" on public.services;
 create policy "Public can view active services"
   on public.services
   for select
   to anon, authenticated
   using (is_active = true or public.is_admin());
 
+drop policy if exists "Admins can insert services" on public.services;
 create policy "Admins can insert services"
   on public.services
   for insert
   to authenticated
   with check (public.is_admin());
 
+drop policy if exists "Admins can update services" on public.services;
 create policy "Admins can update services"
   on public.services
   for update
@@ -189,6 +201,7 @@ create policy "Admins can update services"
   using (public.is_admin())
   with check (public.is_admin());
 
+drop policy if exists "Admins can delete services" on public.services;
 create policy "Admins can delete services"
   on public.services
   for delete
@@ -221,6 +234,7 @@ create table if not exists public.clinic_settings (
 alter table public.clinic_settings enable row level security;
 
 -- Public can read clinic settings
+drop policy if exists "Public can read clinic settings" on public.clinic_settings;
 create policy "Public can read clinic settings"
   on public.clinic_settings
   for select
@@ -228,12 +242,14 @@ create policy "Public can read clinic settings"
   using (true);
 
 -- Only admins can insert/update clinic settings
+drop policy if exists "Admins can insert clinic settings" on public.clinic_settings;
 create policy "Admins can insert clinic settings"
   on public.clinic_settings
   for insert
   to authenticated
   with check (public.is_admin());
 
+drop policy if exists "Admins can update clinic settings" on public.clinic_settings;
 create policy "Admins can update clinic settings"
   on public.clinic_settings
   for update
