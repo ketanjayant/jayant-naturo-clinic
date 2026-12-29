@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#166534"/>
+  <!-- Outer subtle gold ring -->
+  <circle cx="32" cy="32" r="24" stroke="#C5A059" stroke-width="1.5" stroke-opacity="0.7"/>
+  <!-- Symmetrical healing leaves -->
+  <path d="M32 48C22 44 16 34 19 22C26 24 30 30 32 39" fill="#22C55E" fill-opacity="0.9"/>
+  <path d="M32 48C42 44 48 34 45 22C38 24 34 30 32 39" fill="#4ADE80" fill-opacity="0.9"/>
+  <!-- Human wellness head & arms arc -->
+  <circle cx="32" cy="18" r="3.8" fill="#FFFFFF"/>
+  <!-- Clean medical cross inside center shield -->
+  <path d="M30 27H34V32H39V36H34V41H30V36H25V32H30V27Z" fill="#FFFFFF"/>
+</svg>
